@@ -1,4 +1,4 @@
-# GUI y estructura lógica — JameSkills
+# GUI y estructura lógica — RSkills
 
 Diseño minimalista con controles GPUI Kit, jerarquía clara y feedback verificable. Plan de interfaz nativa, no un mock de web. Todos los números/estados provienen del dominio. Documento asociado SPEC-desktop-app.
 
@@ -8,7 +8,7 @@ Ventana1280x800 inicial, mínimo1000x680. Rail izquierdo200px, encabezado56px, c
 
 ~~~
 +--------------------------------------------------------------------------------+
-| JameSkills                         Buscar skills...        [Crear skill]        |
+| RSkills                         Buscar skills...        [Crear skill]        |
 +---------------------+----------------------------------------------------------+
 | Biblioteca          | Biblioteca                         [Importar] [Filtros]  |
 | Proyectos y checks  | Estado: Todas  Agentes: Todos                            |

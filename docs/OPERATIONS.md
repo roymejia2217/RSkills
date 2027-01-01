@@ -4,7 +4,7 @@ Runbook FUTURO. /workspace de planificación no tiene Rust ni repoGit inicial; s
 
 ## Arranque desarrollo
 
-1. Conservar docs; inspeccionar si repo apareció antes git init; crear workspace4 crates y branch bootstrap/jameskills.
+1. Conservar docs; inspeccionar si repo apareció antes git init; crear workspace4 crates y branch bootstrap/rskills.
 2. Rust1.95.0 baseline/edición2024, version0.1.0, Kit=0.7.0. GPUI snapshot0.3.7 usa `std::hint::cold_path`, estable desde1.95; evidencia en `docs/PLATFORM-EVIDENCE.md`. Lockfile registra resolver real. Sin latest/*/patch arbitrario.
 3. Instalar prereqs fuente y spike ShellView+Button+Assets nativo ambosOS. CLI doctor independiente GPU.
 4. Registro exact dependency/tool versions docs/evidence/T001.md; factory storage+recovery->shell.
@@ -20,8 +20,8 @@ sudo apt update
 sudo apt install -y gcc g++ clang pkg-config cmake libfontconfig-dev libwayland-dev libwebkit2gtk-4.1-dev libxkbcommon-x11-dev libx11-xcb-dev libssl-dev libzstd-dev vulkan-validationlayers libvulkan1
 rustup toolchain install 1.95.0 --component rustfmt clippy
 rustup override set 1.95.0
-cargo build -p jameskills-desktop --locked
-cargo run -p jameskills-desktop --locked
+cargo build -p rskills-desktop --locked
+cargo run -p rskills-desktop --locked
 ~~~
 Instrucciones owner, skill/app no ejecuta sudo. libvulkan1 es loader, no driver; comprobar vulkaninfo desde vulkan-tools si disponible y display Wayland/X11. Headless /workspace no prueba GUI. Distros distintas requieren equivalent packages.
 Rust mediante instalador oficial usuario; no pipes remotos silenciosos ni cambiar TLS/proxy por setup.
@@ -34,8 +34,8 @@ rustup toolchain install 1.95.0-x86_64-pc-windows-msvc --component rustfmt clipp
 rustup override set 1.95.0-x86_64-pc-windows-msvc
 rustup show active-toolchain
 cmake --version
-cargo build -p jameskills-desktop --target x86_64-pc-windows-msvc --locked
-cargo run -p jameskills-desktop --locked
+cargo build -p rskills-desktop --target x86_64-pc-windows-msvc --locked
+cargo run -p rskills-desktop --locked
 ~~~
 Paths KnownFolders; separar Windows/WSL. Política IT faltante guía dueño, nunca desactivar antivirus/seguridad.
 
@@ -43,11 +43,11 @@ Paths KnownFolders; separar Windows/WSL. Política IT faltante guía dueño, nun
 
 Una vez targets existentes y ejemplo docs copiado a examples/repository-foundation:
 ~~~
-cargo run -p jameskills-cli --locked -- validate --path examples/repository-foundation --json
-cargo run -p jameskills-cli --locked -- library import --path examples/repository-foundation --json # preview only; no writes
-cargo run -p jameskills-cli --locked -- check --repo . --skill f9c0199f-c4ce-4b04-85dd-ae12a7db292b --profile rust --json --strict
-cargo run -p jameskills-cli --locked -- agents detect --json
-cargo run -p jameskills-cli --locked -- doctor --json
+cargo run -p rskills-cli --locked -- validate --path examples/repository-foundation --json
+cargo run -p rskills-cli --locked -- library import --path examples/repository-foundation --json # preview only; no writes
+cargo run -p rskills-cli --locked -- check --repo . --skill f9c0199f-c4ce-4b04-85dd-ae12a7db292b --profile rust --json --strict
+cargo run -p rskills-cli --locked -- agents detect --json
+cargo run -p rskills-cli --locked -- doctor --json
 ~~~
 Import preview no escribe; apply requiere una de sus resoluciones y el digest exacto mostrado. Si Gitleaks no está disponible, el estado queda `unavailable` y cualquier import sigue `quarantined`. Check estricta puede exit1/3 por host/tool faltante; correcto hasta guía completa. Tests deterministic no pedir creds todo pipeline.
 

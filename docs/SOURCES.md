@@ -1,6 +1,6 @@
-# Fuentes y decisiones verificadas — JameSkills
+# Fuentes y decisiones verificadas — RSkills
 
-Consulta inicial: 2026-10-02 UTC. Verificación de bootstrap T001: 2026-10-02 UTC en Linux x86_64. Estas fuentes describen contratos externos; la especificación de JameSkills es una propuesta propia. Checkpoints C014/C015 verificaron compilación y pruebas GPUI headless en Windows MSVC; T046 añadió smoke nativo automatizado por UI Automation en Windows.
+Consulta inicial: 2026-10-02 UTC. Verificación de bootstrap T001: 2026-10-02 UTC en Linux x86_64. Estas fuentes describen contratos externos; la especificación de RSkills es una propuesta propia. Checkpoints C014/C015 verificaron compilación y pruebas GPUI headless en Windows MSVC; T046 añadió smoke nativo automatizado por UI Automation en Windows.
 
 ## Plataforma nativa
 
@@ -33,7 +33,7 @@ Consulta inicial: 2026-10-02 UTC. Verificación de bootstrap T001: 2026-10-02 UT
 Directorios nativos: crate `directories = "=6.0.0"`, MIT OR Apache-2.0,
 [`BaseDirs`](https://docs.rs/directories/6.0.0/directories/struct.BaseDirs.html)
 usa XDG y la home estándar en Linux y Known Folder API en Windows. Se eligió
-este proveedor para `config_dir`, `data_local_dir`, `cache_dir`; JameSkills solo
+este proveedor para `config_dir`, `data_local_dir`, `cache_dir`; RSkills solo
 agrega su nombre de aplicación, no construye `C:\\Users` ni concatena `$HOME`.
 
 Tipos compartidos T007: pines exactos `serde = 1.0.229` (derive y DTOs),
@@ -95,7 +95,7 @@ Fuentes de versión/license/MSRV: [async-trait crates.io](https://crates.io/api/
 [`command-group CommandGroup`](https://docs.rs/command-group/5.0.1/command_group/stdlib/trait.CommandGroup.html),
 [`command-group GroupChild`](https://docs.rs/command-group/5.0.1/command_group/struct.GroupChild.html).
 
-MSVC child-process environment: Microsoft Learn [Build Tools from the command line](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line?view=msvc-170) states that the command-line toolchain requires environment variables for executable, include, library, and SDK paths; it specifically lists `PATH`, `TMP`, `INCLUDE`, `LIB`, and `LIBPATH`, and recommends the installed developer command file because values vary by target and installation. The [CL environment-variable reference](https://learn.microsoft.com/en-us/cpp/build/reference/cl-environment-variables?view=msvc-170) documents `INCLUDE`/`LIBPATH` and confirms `CL`/`_CL_` inject compiler arguments. JameSkills therefore permits only named toolchain path variables in `ApprovedEnv`, never `CL` or `_CL_`.
+MSVC child-process environment: Microsoft Learn [Build Tools from the command line](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line?view=msvc-170) states that the command-line toolchain requires environment variables for executable, include, library, and SDK paths; it specifically lists `PATH`, `TMP`, `INCLUDE`, `LIB`, and `LIBPATH`, and recommends the installed developer command file because values vary by target and installation. The [CL environment-variable reference](https://learn.microsoft.com/en-us/cpp/build/reference/cl-environment-variables?view=msvc-170) documents `INCLUDE`/`LIBPATH` and confirms `CL`/`_CL_` inject compiler arguments. RSkills therefore permits only named toolchain path variables in `ApprovedEnv`, never `CL` or `_CL_`.
 
 Comprobación local T001: `cargo info gpui-kit@0.7.0` descargó versión 0.7.0,
 licencia Apache-2.0 y reportó `rust-version: unknown`. El índice sparse local de
@@ -110,10 +110,10 @@ el baseline de 1.92 a 1.95. Rust oficial documenta
 estable desde 1.93.0 y
 [`std::hint::cold_path`](https://doc.rust-lang.org/1.95.0/std/hint/fn.cold_path.html)
 desde 1.95.0; `gpui-pre 0.3.7` llama a esta última. Pruebas de compilación
-negativas en 1.92 y 1.94, positiva de `jameskills-desktop` en 1.95 con el modo
+negativas en 1.92 y 1.94, positiva de `rskills-desktop` en 1.95 con el modo
 dlopen upstream de fontconfig están detalladas en `docs/PLATFORM-EVIDENCE.md`.
 
-Revisión 2026-10-04: la página actual de installation ofrece v0.7.0 y cita Rust 1.92+ para su grafo vigente; el README publicado en el tag v0.7.0 todavía muestra `gpui-kit = "0.6"`, por lo que ese ejemplo no sirve para seleccionar la versión del producto. Para JameSkills prevalecen la dependencia exacta `gpui-kit = "=0.7.0"`, el Cargo.lock y la evidencia de compilación del snapshot `gpui-pre 0.3.7`: el workspace requiere Rust 1.95 por `std::hint::cold_path`, aunque la página de instalación cite 1.92. Las URLs de documentación `/versions/v0.7.0/docs/...` previamente consultadas devolvieron 404; firmas/APIs se verifican contra el tag y los crates versionados, no contra ejemplos ambiguos.
+Revisión 2026-10-04: la página actual de installation ofrece v0.7.0 y cita Rust 1.92+ para su grafo vigente; el README publicado en el tag v0.7.0 todavía muestra `gpui-kit = "0.6"`, por lo que ese ejemplo no sirve para seleccionar la versión del producto. Para RSkills prevalecen la dependencia exacta `gpui-kit = "=0.7.0"`, el Cargo.lock y la evidencia de compilación del snapshot `gpui-pre 0.3.7`: el workspace requiere Rust 1.95 por `std::hint::cold_path`, aunque la página de instalación cite 1.92. Las URLs de documentación `/versions/v0.7.0/docs/...` previamente consultadas devolvieron 404; firmas/APIs se verifican contra el tag y los crates versionados, no contra ejemplos ambiguos.
 
 Cargo 1.95: [`cargo test --locked`](https://doc.rust-lang.org/1.95.0/cargo/commands/cargo-test.html) asegura que no cambie la resolución existente del lockfile; [`cargo clippy`](https://doc.rust-lang.org/1.95.0/cargo/commands/cargo-clippy.html) es un subcomando externo distribuido como componente del toolchain. CI y los comandos locales usan Rust/Cargo fijados en 1.95.0; el modo `--locked` no sustituye la ejecución de tests, lint ni build.
 
@@ -152,7 +152,7 @@ Licencias: software y ejemplos Kit Apache-2.0; prosa/ilustraciones originales de
 
 No hay rangos de versión CLI ni fixture de discovery ejecutados en este host. Cada perfil debe observar el executable seleccionado y probar discovery antes de marcar una capability Supported. Pi tiene un source fixture pinned v1.0.4 cuyo `--version` imprime `1.0.4`; eso no acredita que la CLI instalada en este host sea Pi. La página actual de Codex no fija su CLI version; el source upstream consultado pertenece a `main` mutable. El usuario informa que OpenCode y `agy` están instalados, pero sus versiones no se han observado en esta sesión. Grok Code del brief se identifica con el CLI oficial Grok Build; no confundir un modelo xAI con un ejecutable alternativo de terceros.
 
-En Windows, el instalador standalone de Codex es el camino preferido para un executable nativo aprobado. La instalación npm también es oficial, pero puede exponer `codex.cmd`; JameSkills lo clasifica Candidate y no ejecuta shims hasta resolver un Node/entrypoint con identidad verificada.
+En Windows, el instalador standalone de Codex es el camino preferido para un executable nativo aprobado. La instalación npm también es oficial, pero puede exponer `codex.cmd`; RSkills lo clasifica Candidate y no ejecuta shims hasta resolver un Node/entrypoint con identidad verificada.
 
 ### IDs de evidencia del registry de agentes
 
@@ -198,7 +198,7 @@ Estos IDs son aliases estables hacia las URLs de la tabla anterior; no significa
 - https://2fas.com/support/2fas-auth-security-privacy/can-i-access-my-google-drive-backup-file-if-i-dont-remember-the-password
   Pérdida de contraseña impide recuperar copia protegida.
 - https://github.com/twofas/2fas-android
-  Repositorio GPL3. Estudiar arquitectura no concede relicenciar código: JameSkills implementa protocolo propio sin copiar fuente GPL.
+  Repositorio GPL3. Estudiar arquitectura no concede relicenciar código: RSkills implementa protocolo propio sin copiar fuente GPL.
 
 Drive no provee aquí un CAS verificado para un HEAD mutable. Se usa DAG de snapshots completos inmutables. No afirmar atomicidad multiarchivo ni sincronización exactamente una vez.
 
@@ -223,7 +223,7 @@ Drive no provee aquí un CAS verificado para un HEAD mutable. Se usa DAG de snap
 - RustCrypto AEAD: https://docs.rs/chacha20poly1305/
 - Argon2: https://docs.rs/argon2/
 - Argon2 KDF specification/vector: https://www.rfc-editor.org/rfc/rfc9106.txt (Argon2 version 0x13 and published Argon2id test vector, §5.3).
-- Crypto T051 pins: `argon2 = 0.5.3` (MIT OR Apache-2.0, MSRV1.65, crates.io `yanked=false`, checksum `3c3610892ee6e0cbce8ae2700349fcf8f98adb0dbfbee85aec3c9179d29cc072`), `chacha20poly1305 = 0.10.1` (Apache-2.0 OR MIT, docs declare Rust1.56+, `yanked=false`, checksum `10cd79432192d1c0f4e1a0fef9527696cc039165d729fb41b3f4f4f354c2dc35`) and `zeroize = 1.9.0` (source above). Argon2 disables default PHC/password-hash/rand features and enables `zeroize`; provider supplies/zeroizes caller-owned blocks using explicit-memory API, with `alloc` disabled to avoid library-owned KDF memory. Chacha uses `alloc` + `getrandom` for fallible OS `OsRng` nonce generation. RustCrypto docs confirm `Params::new`, `Algorithm::Argon2id`, version v19, `hash_password_into_with_memory`, and XChaCha20Poly1305/XNonce 24-byte nonces. RFC9106 provides a separate Argon2id test vector. XChaCha follows SPEC-cloud-sync despite docs noting no final IETF standard; ciphertext AAD/offsets are JameSkills protocol, not crate defaults.
+- Crypto T051 pins: `argon2 = 0.5.3` (MIT OR Apache-2.0, MSRV1.65, crates.io `yanked=false`, checksum `3c3610892ee6e0cbce8ae2700349fcf8f98adb0dbfbee85aec3c9179d29cc072`), `chacha20poly1305 = 0.10.1` (Apache-2.0 OR MIT, docs declare Rust1.56+, `yanked=false`, checksum `10cd79432192d1c0f4e1a0fef9527696cc039165d729fb41b3f4f4f354c2dc35`) and `zeroize = 1.9.0` (source above). Argon2 disables default PHC/password-hash/rand features and enables `zeroize`; provider supplies/zeroizes caller-owned blocks using explicit-memory API, with `alloc` disabled to avoid library-owned KDF memory. Chacha uses `alloc` + `getrandom` for fallible OS `OsRng` nonce generation. RustCrypto docs confirm `Params::new`, `Algorithm::Argon2id`, version v19, `hash_password_into_with_memory`, and XChaCha20Poly1305/XNonce 24-byte nonces. RFC9106 provides a separate Argon2id test vector. XChaCha follows SPEC-cloud-sync despite docs noting no final IETF standard; ciphertext AAD/offsets are RSkills protocol, not crate defaults.
 - Snapshot ZIP T052: `zip = 8.5.1`, MIT, MSRV1.88, crates.io `yanked=false`, checksum `dcab981e19633ebcf0b001ddd37dd802996098bc1864f90b7c5d970ce76c1d59`; versioned docs confirm `ZipWriter`, `ZipArchive`, Stored entries, and ZIP64. Pin disables all default features (AES/password encryption and compression codecs); only app-generated, bounded Stored entries are written/read. Paths/names, entry count, aggregate bytes and actual reads remain app-validated; no arbitrary extraction helper or filesystem path API is used.
 - Secret memory clearing T051: [`zeroize 1.9.0`](https://docs.rs/zeroize/1.9.0/zeroize/) (MIT OR Apache-2.0, MSRV1.85). Its `Zeroize` implementation uses volatile writes/fences to avoid compiler elision; `ZeroizeOnDrop` is only a marker, so `SecretInput` implements Drop that calls `zeroize()` explicitly. The crate has no required dependencies; only core owns the passphrase bytes, with no serde/Debug exposure.
 - Keyring: https://docs.rs/keyring/4.2.0/keyring/v1/ and https://docs.rs/keyring/4.2.0/keyring/v1/struct.Entry.html. Pin `keyring=4.2.0` (MIT OR Apache-2.0, MSRV1.88.0, crates.io release dated 2026-08-29, `yanked=false`, checksum `2270074a3d26bcac93c1dc5d2845eb4c089e8d761ccf6e0ea266a16004640627`); crate defaults are disabled and only `v1` is enabled. Its v1 `Entry` uses Windows Credential Manager and Secret Service on Linux; `store_status`, `set_secret`, `get_secret`, and `delete_credential` are the reviewed calls. Keyring I/O is synchronous and must run outside UI/render; no mock/default storage fallback is accepted for production.
@@ -255,7 +255,7 @@ descargar, instalar ni ejecutar herramientas automáticamente.
 
 Gitleaks v8.30.1 CLI contract: [README at tag v8.30.1](https://github.com/gitleaks/gitleaks/blob/v8.30.1/README.md) documents `dir`, `--config` precedence over repository `.gitleaks.toml`, default `useDefault` rules, redaction, JSON output, and exit-code override. Only 8.30.1 is currently accepted: it is the exact tag whose CLI and JSON fixture were reviewed; all other versions remain Blocked until separately evidenced. The [tagged `cmd/root.go`](https://github.com/gitleaks/gitleaks/blob/v8.30.1/cmd/root.go) also shows that `.gitleaksignore` is loaded from the scan source independently of `--config`; therefore the check blocks when that file exists rather than treating its suppressions as trusted. The repository test fixture is sanitized; findings values are never returned or logged.
 
-Commitlint T020 source/API: [`@commitlint/cli` v21.2.2](https://github.com/conventional-changelog/commitlint/tree/v21.2.2/%40commitlint/cli) implements `--default-config` with built-in `@commitlint/config-conventional` and `--edit <file>` input. Its [`cli.ts`](https://github.com/conventional-changelog/commitlint/blob/v21.2.2/%40commitlint/cli/src/cli.ts) source confirms config-file discovery and exit behavior. JameSkills pins this driver to 21.2.2; the checker must run with an app-owned private cwd so repository Commitlint configs are not loaded. The official current CLI page reports 21.2.3, which is outside the verified pin and remains Blocked.
+Commitlint T020 source/API: [`@commitlint/cli` v21.2.2](https://github.com/conventional-changelog/commitlint/tree/v21.2.2/%40commitlint/cli) implements `--default-config` with built-in `@commitlint/config-conventional` and `--edit <file>` input. Its [`cli.ts`](https://github.com/conventional-changelog/commitlint/blob/v21.2.2/%40commitlint/cli/src/cli.ts) source confirms config-file discovery and exit behavior. RSkills pins this driver to 21.2.2; the checker must run with an app-owned private cwd so repository Commitlint configs are not loaded. The official current CLI page reports 21.2.3, which is outside the verified pin and remains Blocked.
 
 Commitlint v21.2.2 [`package.json`](https://github.com/conventional-changelog/commitlint/blob/v21.2.2/%40commitlint/cli/package.json) declares Node `>=22.12.0`. The app-owned general Node discovery range includes stable Node 18–24 (`<25`); the Commitlint driver separately enforces the package's Node minimum. The [Node release schedule](https://github.com/nodejs/Release/blob/main/schedule.json) records Node 24 as LTS through 2028-04-30; Node 25 is excluded until separately reviewed.
 
@@ -292,7 +292,7 @@ per endpoint.
 
 The official [`gh` environment manual](https://cli.github.com/manual/gh_help_environment)
 documents the Windows default auth/config location as `$AppData/GitHub CLI`
-unless `GH_CONFIG_DIR` is set. JameSkills therefore allowlists only the
+unless `GH_CONFIG_DIR` is set. RSkills therefore allowlists only the
 platform-provided `APPDATA` path on Windows; it does not pass `GH_CONFIG_DIR`
 or auth/host override variables to the child.
 
@@ -310,7 +310,7 @@ Git remote and validating bounded path components; they never supply scheme,
 host, endpoint path, or flags. `gh` follows REST redirects; its tagged
 [`AddAuthTokenHeader` source](https://github.com/cli/cli/blob/v2.102.0/api/http_client.go)
 only adds the configured token on the original hostname, and explicitly omits
-it if a redirect changes hostname. JameSkills does not consume redirect URLs
+it if a redirect changes hostname. RSkills does not consume redirect URLs
 as subsequent endpoints and still validates the final typed repository
 identity before reporting `repo-read`.
 
@@ -431,7 +431,7 @@ suite. A package tree/lockfile does not pin the globally installed npm CLI.
 [`@npmcli/run-script` v10.0.4 `make-spawn-args.js`](https://github.com/npm/run-script/blob/v10.0.4/lib/make-spawn-args.js)
 starts its child environment from `process.env` and sets the configured shell on
 the spawn; [`run-script-pkg.js`](https://github.com/npm/run-script/blob/v10.0.4/lib/run-script-pkg.js)
-obtains command text from the selected package script. JameSkills calls npm with
+obtains command text from the selected package script. RSkills calls npm with
 the minimal ProcessPort `ApprovedEnv`, suppresses lifecycle hooks and requires
 explicit repository trust. This does not sandbox a script from same-user
 filesystem access.

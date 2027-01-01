@@ -9,14 +9,14 @@ R04/R05/I07. Los contratos observados están en SOURCES. Fuente común siempre B
 | Codex / codex | <repo>/.agents/skills/<slug> | <home>/.agents/skills/<slug> | SKILL.md requerido, openai.yaml opcional generado desde metadata validada; no ~/.codex/skills por asumir docs viejas |
 | OpenCode / opencode | <repo>/.opencode/skills/<slug> | ~/.config/opencode/skills/<slug> | .agents también reconocido; XDG_CONFIG_HOME override solo cuando versión/implementación consultada confirma |
 | Pi / pi | <repo>/.pi/skills/<slug> | <PI_CODING_AGENT_DIR o ~/.pi/agent>/skills/<slug> | Puede leer .agents; /reload verifica discovery; Windows shell propio Pi puede exigir Bash |
-| Antigravity / agy | Unsupported standalone mientras contrato proyecto CLI no documentado | Vendor plugin install; ~/.gemini/antigravity-cli/plugins/<plugin-name>/ | plugin name jameskills-<slug>; plugin.json + skills/<slug>/; no instalar CLI en ruta IDE .agent |
+| Antigravity / agy | Unsupported standalone mientras contrato proyecto CLI no documentado | Vendor plugin install; ~/.gemini/antigravity-cli/plugins/<plugin-name>/ | plugin name rskills-<slug>; plugin.json + skills/<slug>/; no instalar CLI en ruta IDE .agent |
 | Grok / grok | <repo>/.grok/skills/<slug> | <GROK_HOME o ~/.grok>/skills/<slug> | grok version; grok inspect --json permite comprobar discovery sin iniciar una tarea de modelo |
 
 HOME significa home user obtenido OS, no literal ni APPDATA común a todos. En Windows join por PathBuf, preservando Unicode/espacios. Linux app desktop puede no heredar PATH de shell; mirar únicamente roots instalador documentadas y overrides declarados, sin recorrer disco completo. PATH+Known Folders+config presences sirven para detectar candidatos, no verificar autenticación ni capacidades.
 
 Antigravity plugin.json exacto mínimo:
 ~~~json
-{"name":"jameskills-repository-foundation","description":"Estándares Git y CI de repository-foundation"}
+{"name":"rskills-repository-foundation","description":"Estándares Git y CI de repository-foundation"}
 ~~~
 Docs vendor muestran $schema y additionalProperties=false ambiguos sobre $schema: v1 emitir solo name/description, confirmado por validator/CLI fixture. No generar hooks.json ni MCP/agents como efecto secundario.
 
@@ -34,7 +34,7 @@ Arquitectura unsupported produce guía oficial del agente; no ejecutar emulació
 
 ## Export
 
-render_export toma bundle validado+reviewed, no transformaciones semánticas del cuerpo. Agrega instrucciones relativas de cómo verificar suite con CLI JameSkills si existe; si no existe presenta validación manual sin claiming applied.
+render_export toma bundle validado+reviewed, no transformaciones semánticas del cuerpo. Agrega instrucciones relativas de cómo verificar suite con CLI RSkills si existe; si no existe presenta validación manual sin claiming applied.
 Para agents que comparten .agents/skills, una copia es asset compartido, registro contiene asociaciones de agentes. El slug colisiona entre UUID: no instalar automáticamente suffixed name sin actualizar frontmatter+manifest y preview; usuario Clone/rename o elegir destino.
 Metadata de UI opcional solo supported schema. Omitir optional feature y explicar si versión no soporta. No incluir tokens/config usuario/rutas absolutas.
 
@@ -54,10 +54,10 @@ No tocar worktree git (stage/commit) ni config de agente. PermissionDenied guía
 ## Vendor mutation Antigravity
 
 stage export plugin -> journal -> approved agy plugin install <stage> -> verify list/package files -> receipt.
-Antes comando guardar inventory y exigir plugin name ausente o JameSkills owned no modificado. Upgrade no safe vendor overwrite probado -> rechazar upgrade auto y guiar uninstall/install usando plan concreto.
+Antes comando guardar inventory y exigir plugin name ausente o RSkills owned no modificado. Upgrade no safe vendor overwrite probado -> rechazar upgrade auto y guiar uninstall/install usando plan concreto.
 Timeout no garantiza plugin no instalado: re-inspect vendor inventory y hashes antes repetir.
 Compensación uninstall solo nombre recién creado cuya receipt corresponde y files sin edits; no borrar plugin ajeno o prior registry.
-Vendor puede sync cross surfaces: aviso efecto en perfil/vendor nube; JameSkills no controla atomicidad interna vendor. Si CLI incompat no simular éxito por copiar carpeta.
+Vendor puede sync cross surfaces: aviso efecto en perfil/vendor nube; RSkills no controla atomicidad interna vendor. Si CLI incompat no simular éxito por copiar carpeta.
 Remove agy usa vendor uninstall con autorización concreta tras hashes; registra diferencias.
 
 ## Tests

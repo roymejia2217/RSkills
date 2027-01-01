@@ -1,4 +1,4 @@
-# Plan completo de implementación: JameSkills v1
+# Plan completo de implementación: RSkills v1
 
 Estado: **plan documental; ninguna tarea de implementación está completada**. Fecha: 2026-10-02. Autor de este plan: GPT-6.1 Sol. Ejecutor previsto: GPT6 Luna. El usuario autoriza elaborar el alcance completo sin revisiones obligatorias entre fases. La implementación de la aplicación empieza en otra ejecución.
 
@@ -22,12 +22,12 @@ Precedencia: instrucciones actuales del usuario → contratos y requisitos de `d
 
 ## 2. Decisiones ya tomadas
 
-1. Cuatro crates: `jameskills-core`, `jameskills-infra`, `jameskills-desktop`, `jameskills-cli`. El dominio y los casos de uso no importan GPUI, HTTP, SQLite ni implementaciones de plataforma. Infraestructura implementa puertos; desktop y CLI comparten servicios.
+1. Cuatro crates: `rskills-core`, `rskills-infra`, `rskills-desktop`, `rskills-cli`. El dominio y los casos de uso no importan GPUI, HTTP, SQLite ni implementaciones de plataforma. Infraestructura implementa puertos; desktop y CLI comparten servicios.
 2. GPUI Kit es el kit solicitado: `gpui-kit`, documentación oficial `https://gpui-kit.com`. La fuente y registry verificadas fijan `gpui-kit = "=0.7.0"`; 0.6.5 está yanked y la documentación de instalación antigua no manda sobre el release. GPUI compatible es snapshot 0.3.7 mediante los reexports del kit. T001 probó que el source usa `std::hint::cold_path`, estable en Rust1.95, así que el baseline 1.92 anunciado por la página no compila este release; el toolchain se fija en 1.95.0 y la evidencia queda en `docs/PLATFORM-EVIDENCE.md`. Usar `with_assets(assets::Assets)` e `init(cx)`; `gpui_kit::open_window` instala el Root, sin envolverlo dos veces. Usar los componentes e iconos documentados del kit. No sustituirlo por una dependencia de nombre parecido ni por una aplicación web.
-3. Suite portable: `SKILL.md` con formato Agent Skills, `jameskills.toml` con `schema_version = 1`, ID UUID, versión y capacidades, `policies/*.toml` tipadas y carpetas de assets/references/guidance/templates. Importar una suite no ejecuta sus scripts ni comandos.
+3. Suite portable: `SKILL.md` con formato Agent Skills, `rskills.toml` con `schema_version = 1`, ID UUID, versión y capacidades, `policies/*.toml` tipadas y carpetas de assets/references/guidance/templates. Importar una suite no ejecuta sus scripts ni comandos.
 4. Requisitos declarativos se evalúan con herramientas registradas y argumentos tipados. `ProcessSpec` lleva ejecutable absoluto aprobado y `argv`; ninguna política suministra una cadena para `sh -c`, PowerShell `-Command` o `cmd /c`.
 5. Validación local, hooks eludibles, CI requerida y reglas del proveedor tienen alcances distintos. Requirement.enforcement exige autoridad; CheckResult.enforcement registra autoridad observada. Un mensaje válido no demuestra un hook instalado ni un workflow válido una regla host/CI requerida. “Main protegida” exige evidencia remota vigente. La app muestra lo que pudo comprobar; un permiso ausente produce estado desconocido o bloqueado, nunca aprobado.
-6. Adaptadores documentados: Codex (`.agents/skills`), OpenCode (`.opencode/skills` y config user), Pi (`.pi/skills`, user `<PI_CODING_AGENT_DIR>/skills` o default), Antigravity CLI (plugin `jameskills-<slug>` con `plugin.json` y `skills/<slug>/SKILL.md`, instalado mediante `agy plugin install <localpath>`) y Grok Build (`.grok/skills`, user `<GROK_HOME>/skills` o default). Las rutas y overrides se resuelven por plataforma según fuentes. Antigravity CLI no tiene destino standalone de proyecto verificado y lo declara Unsupported; no usar rutas del IDE para su CLI.
+6. Adaptadores documentados: Codex (`.agents/skills`), OpenCode (`.opencode/skills` y config user), Pi (`.pi/skills`, user `<PI_CODING_AGENT_DIR>/skills` o default), Antigravity CLI (plugin `rskills-<slug>` con `plugin.json` y `skills/<slug>/SKILL.md`, instalado mediante `agy plugin install <localpath>`) y Grok Build (`.grok/skills`, user `<GROK_HOME>/skills` o default). Las rutas y overrides se resuelven por plataforma según fuentes. Antigravity CLI no tiene destino standalone de proyecto verificado y lo declara Unsupported; no usar rutas del IDE para su CLI.
 7. Biblioteca local con SQLite para metadatos y blobs/revisiones inmutables. IDs, hashes, revisión base y transacciones evitan sobrescrituras silenciosas. Revisiones y tombstones mantienen causalidad; los relojes sirven para presentación.
 8. Google Drive API v3, scope `drive.appdata`, `appDataFolder`. Cada snapshot completo es un objeto cifrado inmutable identificado por UUID; sus parents forman un DAG dentro del payload. Enumerar y unir snapshots, sin un HEAD mutable ni supuesto CAS no documentado. No hay GC remota automática en v1.
 9. Cifrado v1: llave maestra aleatoria de 32 bytes, envoltura mediante passphrase derivada con Argon2id (65.536 KiB, t=3, p=1, salt aleatoria de 16 bytes), XChaCha20Poly1305 y nonces independientes de 24 bytes. Para cada snapshot se envuelve master usando wrappingkey retenida en sesión y AAD de ese header; ambas llaves se limpian al lock. Header tipado autenticado, tamaños acotados y bytes exactos definidos por `docs/SPEC-cloud-sync.md` y referenciados en `docs/SECURITY.md`. Nunca diseñar un cifrado alternativo durante la implementación.
@@ -36,18 +36,18 @@ Precedencia: instrucciones actuales del usuario → contratos y requisitos de `d
 ## 3. Estructura y contratos de ejecución
 
 ```text
-crates/jameskills-core/src/
+crates/rskills-core/src/
   domain/{mod,ids,skill,policy,agent,library,sync,guidance}.rs
   application/{mod,library,policy,install,sync,guidance}.rs
   ports/{mod,storage,filesystem,process,agent,remote,crypto,secrets,clock}.rs
-crates/jameskills-infra/src/
+crates/rskills-infra/src/
   sqlite.rs fs.rs process.rs platform.rs crypto.rs keyring.rs github.rs
   agents/{codex,opencode,pi,antigravity,grok}.rs
   google/{oauth,drive}.rs
-crates/jameskills-desktop/src/
+crates/rskills-desktop/src/
   main.rs composition.rs bridge.rs state.rs routes.rs theme.rs
   views/ components/
-crates/jameskills-cli/src/{main,commands,output}.rs
+crates/rskills-cli/src/{main,commands,output}.rs
 docs/          # Contratos y documentación para usuario/desarrollador
 examples/      # Suites propias sin secretos
 scripts/       # Setup, empaquetado y verificación reproducibles
@@ -120,16 +120,16 @@ rustup show active-toolchain
 cargo metadata --format-version 1 --no-deps
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
-cargo test -p jameskills-core -p jameskills-infra -p jameskills-cli --locked
-cargo test --workspace --features jameskills-desktop/test-support --locked
-cargo build -p jameskills-cli --locked
-cargo run -p jameskills-cli --locked -- --help
-cargo run -p jameskills-desktop --locked
-cargo build -p jameskills-desktop --release --locked
-cargo run -p jameskills-cli --locked -- validate --path examples/repository-foundation --json
-cargo run -p jameskills-cli --locked -- library import --path examples/repository-foundation --json
-cargo run -p jameskills-cli --locked -- check --skill f9c0199f-c4ce-4b04-85dd-ae12a7db292b --repo . --profile rust --json --strict
-cargo run -p jameskills-cli --locked -- doctor --json
+cargo test -p rskills-core -p rskills-infra -p rskills-cli --locked
+cargo test --workspace --features rskills-desktop/test-support --locked
+cargo build -p rskills-cli --locked
+cargo run -p rskills-cli --locked -- --help
+cargo run -p rskills-desktop --locked
+cargo build -p rskills-desktop --release --locked
+cargo run -p rskills-cli --locked -- validate --path examples/repository-foundation --json
+cargo run -p rskills-cli --locked -- library import --path examples/repository-foundation --json
+cargo run -p rskills-cli --locked -- check --skill f9c0199f-c4ce-4b04-85dd-ae12a7db292b --repo . --profile rust --json --strict
+cargo run -p rskills-cli --locked -- doctor --json
 ```
 
 Las pruebas focalizadas de cada tarea usan filtros reales de `cargo test`. La tarea define funciones `#[test]` con el prefijo mostrado; si no se ejecuta ninguna prueba, la verificación falla y se corrige el filtro. Core y CLI permanecen verificables sin GPU; desktop exige los prerrequisitos de GPUI. No usar `--locked` antes de crear el lockfile inicial; tras generarlo en T003, commitearlo y usarlo siempre. El lint de workspace solo se considera completo en una máquina que puede compilar sus crates, no con desktop omitido silenciosamente.
@@ -145,8 +145,8 @@ Objetivo inicial: x86_64 con sesión gráfica real; registrar distro y soporte X
 ```bash
 bash scripts/setup-linux.sh --check
 bash scripts/setup-linux.sh --print-install-plan
-cargo build -p jameskills-desktop --locked
-cargo run -p jameskills-desktop --locked
+cargo build -p rskills-desktop --locked
+cargo run -p rskills-desktop --locked
 bash scripts/package-linux.sh --target x86_64-unknown-linux-gnu
 ```
 
@@ -160,9 +160,9 @@ Objetivo inicial: Windows x86_64 y target `x86_64-pc-windows-msvc`; herramientas
 rustup target add x86_64-pc-windows-msvc
 pwsh -File scripts/setup-windows.ps1 -Check
 pwsh -File scripts/setup-windows.ps1 -PrintInstallPlan
-cargo build -p jameskills-desktop --target x86_64-pc-windows-msvc --locked
-cargo test --workspace --features jameskills-desktop/test-support --target x86_64-pc-windows-msvc --locked
-cargo run -p jameskills-desktop --locked
+cargo build -p rskills-desktop --target x86_64-pc-windows-msvc --locked
+cargo test --workspace --features rskills-desktop/test-support --target x86_64-pc-windows-msvc --locked
+cargo run -p rskills-desktop --locked
 pwsh -File scripts/package-windows.ps1 -Target x86_64-pc-windows-msvc
 ```
 

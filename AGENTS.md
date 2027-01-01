@@ -1,4 +1,4 @@
-# JameSkills — instrucciones para agentes de implementación
+# RSkills — instrucciones para agentes de implementación
 
 La instrucción actual del usuario manda sobre este archivo. El estado inicial del repositorio es un dossier de planificación, no una app terminada. Implementar cuando el usuario encargue ejecutar el plan; para solicitudes documentales editar el dossier.
 

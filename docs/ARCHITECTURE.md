@@ -6,11 +6,11 @@ Rust workspace edición 2024, cuatro crates; dominio/application sin GUI ni prov
 
 ~~~mermaid
 flowchart TD
-  GUI[jameskills-desktop: entidades y vistas] --> APP[jameskills-core: ApplicationServices]
-  CLI[jameskills-cli: comandos y JSON] --> APP
+  GUI[rskills-desktop: entidades y vistas] --> APP[rskills-core: ApplicationServices]
+  CLI[rskills-cli: comandos y JSON] --> APP
   APP --> DOMAIN[domain: formato, políticas, DAG, guía]
   APP --> PORTS[ports: contratos IO]
-  INFRA[jameskills-infra: adapters y factory] -. implements .-> PORTS
+  INFRA[rskills-infra: adapters y factory] -. implements .-> PORTS
   GUI --> FACTORY[infra::composition::build_services]
   CLI --> FACTORY
   FACTORY --> APP
@@ -48,33 +48,33 @@ package-lock.json
   CODEOWNERS
   dependabot.yml
 packaging/
-  windows/{jameskills.wxs,README.md}
-  linux/{jameskills.desktop,README.md}
+  windows/{rskills.wxs,README.md}
+  linux/{rskills.desktop,README.md}
   assets/{app.ico,app.png}
 profiles/tools.toml                   # registro construido por el aplicativo
-examples/repository-foundation/       # fixture suite oficial de JameSkills
+examples/repository-foundation/       # fixture suite oficial de RSkills
 docs/                                # dossier actual + evidencia futura
 tasks/{plan,todo,HANDOFF-LUNA}.md
 crates/
-  jameskills-core/
+  rskills-core/
     Cargo.toml
     src/{lib,error}.rs
     src/domain/{mod,ids,skill,policy,agent,library,sync,guidance}.rs
     src/application/{mod,library,policy,install,sync,guidance}.rs
     src/ports/{mod,storage,filesystem,process,agent,remote,crypto,secrets,clock}.rs
     tests/{format,policy,guidance,library,install,sync}.rs
-  jameskills-infra/
+  rskills-infra/
     Cargo.toml
     src/{lib,composition,sqlite,fs,process,platform,crypto,keyring,github}.rs
     src/agents/{mod,codex,opencode,pi,antigravity,grok}.rs
     src/google/{mod,oauth,drive}.rs
     migrations/{001_library,002_operations,003_sync,004_library_catalog,005_import_lookup,006_revision_trust}.sql
     tests/{fs_security,storage,install_recovery,agents,oauth,drive,crypto,github}.rs
-  jameskills-cli/
+  rskills-cli/
     Cargo.toml
     src/{main,commands,output}.rs
     tests/{cli,ci_guard}.rs
-  jameskills-desktop/
+  rskills-desktop/
     Cargo.toml
     src/{main,lib,composition,bridge,state,routes,theme}.rs
     src/views/{mod,onboarding,library,skill_editor,checks,agents,sync,settings}.rs
@@ -88,12 +88,12 @@ Un módulo puede subdividirse al crecer; mantener reexports y tests. El catálog
 ## Datos y rutas
 
 AppPaths via directorios de SO:
-- Linux: XDG_DATA_HOME/jameskills o ~/.local/share/jameskills; XDG_CONFIG_HOME/jameskills o ~/.config/jameskills; XDG_CACHE_HOME/jameskills o ~/.cache/jameskills.
-- Windows: Known Folders RoamingAppData/JameSkills para configuración; LocalAppData/JameSkills/Data para datos y LocalAppData/JameSkills/Cache para caché. Resolver API/directories, no interpolar C:\\Users literal.
+- Linux: XDG_DATA_HOME/rskills o ~/.local/share/rskills; XDG_CONFIG_HOME/rskills o ~/.config/rskills; XDG_CACHE_HOME/rskills o ~/.cache/rskills.
+- Windows: Known Folders RoamingAppData/RSkills para configuración; LocalAppData/RSkills/Data para datos y LocalAppData/RSkills/Cache para caché. Resolver API/directories, no interpolar C:\\Users literal.
 - Datos: library.sqlite3; blobs/<sha256-prefix>/<sha256>.bundle; staging/<op-uuid>/; recovery/<op-uuid>/; operations/ solo journal no secretos.
 - Settings públicos: settings.toml con theme, language, tool-paths autorizadas, sync schedule, OAuth client_id; nunca refresh token/passphrase.
 - UUID dispositivo y receipts: solo locale, excluidos de sync.
-- Paths agente conservan convención del agente: no trasladar ~/.pi/.agents/.grok a AppData porque los datos propios de JameSkills sí viven ahí.
+- Paths agente conservan convención del agente: no trasladar ~/.pi/.agents/.grok a AppData porque los datos propios de RSkills sí viven ahí.
 
 ## Persistencia SQL
 

@@ -1,6 +1,6 @@
 # Spec: cloud-sync, backup cifrado y restore
 
-R08/R09/R10 y SECURITY. Arquitectura local-first, cliente Google Drive sin servidor JameSkills. Inspiraci처n 2FAS: appDataFolder propio, cuenta elegida, recuperar con misma cuenta y secreto de recuperaci처n. Protocolo propio, nunca copiar c처digo GPL ni backup de autenticador.
+R08/R09/R10 y SECURITY. Arquitectura local-first, cliente Google Drive sin servidor RSkills. Inspiraci처n 2FAS: appDataFolder propio, cuenta elegida, recuperar con misma cuenta y secreto de recuperaci처n. Protocolo propio, nunca copiar c처digo GPL ni backup de autenticador.
 
 ## Credenciales y provisionamiento
 
@@ -61,7 +61,7 @@ Budget total para ZIP externo+inner .jskill: 256MiB descomprimidos, layer2 expl�
 
 RemoteSnapshotPort:
 - GET https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=...&pageSize=100&fields=nextPageToken,files(id,name,size,appProperties)
-- Query appProperties app=jameskills/schema=1/vault_id; URL encode y escape valores UUID/controlados; no query texto skill.
+- Query appProperties app=rskills/schema=1/vault_id; URL encode y escape valores UUID/controlados; no query texto skill.
 - POST https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,size,appProperties con parents=["appDataFolder"], name="snapshot-<uuid>.jskills-backup", mimeType application/octet-stream.
 - GET /drive/v3/files/<file-id>?alt=media; ID viene lista validada, nunca URL remote arbitrary.
 - appProperties solo app/schema/vault_id/snapshot_id; ciphertext SHA256 puede local, no skills names/slugs/topics.

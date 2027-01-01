@@ -1,4 +1,4 @@
-# JameSkills
+# RSkills
 
 Suite nativa de skills portables con biblioteca offline, cinco agentes y backups cifrados.
 
@@ -12,7 +12,7 @@ Suite nativa de skills portables con biblioteca offline, cinco agentes y backups
 
 ## Background
 
-JameSkills es una aplicación de escritorio nativa (Rust + GPUI Kit) para
+RSkills es una aplicación de escritorio nativa (Rust + GPUI Kit) para
 Windows y Linux. Las skills son suites portables con instrucciones,
 políticas verificables, guía dinámica del entorno y assets. La biblioteca
 funciona offline, instala en cinco agentes de código y sincroniza backups
@@ -67,7 +67,7 @@ cargo build --locked
 Abrir la aplicación de escritorio:
 
 ```sh
-cargo run -p jameskills-desktop --locked
+cargo run -p rskills-desktop --locked
 ```
 
 La ventana conecta la Biblioteca al catálogo SQLite local: permite buscar,
@@ -82,7 +82,7 @@ muestran sus estados no disponibles mientras se implementan esas capacidades.
 Diagnóstico del entorno en JSON:
 
 ```sh
-cargo run -p jameskills-cli --locked -- doctor --json
+cargo run -p rskills-cli --locked -- doctor --json
 ```
 
 ## Contributing

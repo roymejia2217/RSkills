@@ -16,7 +16,7 @@ use gpui_kit::{div, Styled};
 struct ShellView;
 impl Render for ShellView {
     fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
-        div().size_full().child("JameSkills")
+        div().size_full().child("RSkills")
     }
 }
 fn main() {
@@ -26,7 +26,7 @@ fn main() {
             gpui_kit::init(cx);
             gpui_kit::open_window(WindowOptions::default(), cx, |_, cx| {
                 cx.new(|_| ShellView)
-            }).expect("No se pudo abrir la ventana de JameSkills");
+            }).expect("No se pudo abrir la ventana de RSkills");
         });
 }
 ~~~

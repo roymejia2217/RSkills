@@ -10,7 +10,7 @@ las suites/tests declarados por la skill.
 si hay conflicto de heads, especifica el `--revision` que quieres exportar:
 
 ```powershell
-jameskills library export --skill <skill-uuid> --revision <revision-sha256> --output "<path.jskill>" --json
+rskills library export --skill <skill-uuid> --revision <revision-sha256> --output "<path.jskill>" --json
 ```
 
 El preview incluye revision/hash/tamaño y el estado hash-bound del destino, sin
@@ -21,7 +21,7 @@ del preview produce conflicto y permanece intacto. Cancelar consiste en no invoc
 `--apply`.
 
 ```powershell
-jameskills library export --skill <skill-uuid> --revision <revision-sha256> --output "<same-path.jskill>" --apply --overwrite --confirmation-digest <preview-digest> --json
+rskills library export --skill <skill-uuid> --revision <revision-sha256> --output "<same-path.jskill>" --apply --overwrite --confirmation-digest <preview-digest> --json
 ```
 
 Sin `--revision`, solo se exporta una única head content activa. Un conflicto,
@@ -40,8 +40,8 @@ ella se usan los Known Folders/XDG del usuario. Es útil para CI y pruebas
 aisladas; no se imprimen esos paths en el reporte.
 
 ```powershell
-jameskills library list --json
-jameskills check --repo . --skill <skill-uuid> --profile rust --json --strict
+rskills library list --json
+rskills check --repo . --skill <skill-uuid> --profile rust --json --strict
 ```
 
 `--profile` es `rust`, `node` o `generic`. El CLI inspecciona manifiestos
@@ -55,7 +55,7 @@ un ejecutable nativo que coincide con el perfil y SHA-256 actual. Se puede repet
 
 ```powershell
 $gitHash = (Get-FileHash (Get-Command git).Source -Algorithm SHA256).Hash.ToLowerInvariant()
-jameskills check --repo . --skill <skill-uuid> --profile rust --approve-tool "git=$gitHash" --strict --json
+rskills check --repo . --skill <skill-uuid> --profile rust --approve-tool "git=$gitHash" --strict --json
 ```
 
 En Linux, el hash se puede obtener con `sha256sum "$(command -v git)"`.

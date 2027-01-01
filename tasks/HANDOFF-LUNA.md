@@ -1,4 +1,4 @@
-# Handoff para GPT6 Luna: ejecutar JameSkills v1
+# Handoff para GPT6 Luna: ejecutar RSkills v1
 
 Este repositorio contiene un plan, no una aplicación implementada. Todas las tareas iniciales de `tasks/todo.md` están pendientes. El usuario pidió a GPT-6.1 Sol redactar el plan completo para que puedas ejecutarlo de principio a fin. Sigue el alcance completo; una demo de biblioteca sin cloud/restore/paquetes no satisface v1.
 
@@ -17,8 +17,8 @@ No hay aprobación humana obligatoria entre fases del plan: el encargo documenta
 ## Contratos que debes conservar
 
 - Rust nativo, GPUI y **GPUI Kit** (`gpui-kit = "=0.7.0"` oficial; 0.6.5 está yanked); toolchain Rust 1.95.0 baseline y GPUI snapshot 0.3.7 vía reexports. La página del Kit cita 1.92, pero el source real usa `cold_path` estable en 1.95; ver `docs/PLATFORM-EVIDENCE.md`. No cambiar el proyecto a web ni a otro kit por una compilación difícil.
-- Crates `jameskills-core`, `jameskills-infra`, `jameskills-desktop`, `jameskills-cli`. Casos de uso y puertos compartidos; UI/CLI son consumidores. CLI no inicializa GPU.
-- `SKILL.md` portable + `jameskills.toml` v1 + políticas TOML tipadas. Importar no ejecuta contenido. Herramientas registradas usan argv y executable absoluto aprobado.
+- Crates `rskills-core`, `rskills-infra`, `rskills-desktop`, `rskills-cli`. Casos de uso y puertos compartidos; UI/CLI son consumidores. CLI no inicializa GPU.
+- `SKILL.md` portable + `rskills.toml` v1 + políticas TOML tipadas. Importar no ejecuta contenido. Herramientas registradas usan argv y executable absoluto aprobado.
 - Los cinco agentes usan fuentes y versiones comprobadas. Antigravity usa `agy plugin` y plugin.json; Grok usa `grok version`/`grok inspect --json` y `.grok/skills`/GROK_HOME. Cada capacidad particular no demostrada permanece bloqueada; no confundir Antigravity CLI con rutas del IDE.
 - Checks muestran evidencia, desconocido/bloqueado y alcance. Hooks locales son eludibles. Protección de main/PR/CI exige privilegios y evidencia remota; textos no garantizan enforcement.
 - Snapshots Drive completos e inmutables; appDataFolder/drive.appdata; DAG causal, unión, conflictos y tombstones; sin HEAD/CAS imaginarios ni GC remota automática v1.
@@ -32,7 +32,7 @@ Mantén a mano: ID actual, criterios de aceptación, prueba roja, archivos <=5, 
 Plantilla para el primer `tasks/RESUME.md` y posteriores:
 
 ```markdown
-# Reanudación JameSkills
+# Reanudación RSkills
 Fecha UTC:
 Rama / commit:
 Última tarea / checkpoint completo:
