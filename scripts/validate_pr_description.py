@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Validate JameSkills pull request descriptions without network access.
+"""Validate RSkills pull request descriptions without network access.
 
-Ported from the production JamePrompt validator: same six sections, order,
+Ported from the production RPrompt validator: same six sections, order,
 placeholder and release impact contract. Only the prose and the self-test
-fixtures follow the JameSkills domain. Run `python3
+fixtures follow the RSkills domain. Run `python3
 scripts/validate_pr_description.py --self-test` locally or in CI.
 """
 
@@ -131,7 +131,7 @@ Direct state mutation bypasses request IDs, so late completions can paint over n
 
 ## Verification
 
-- `cargo test -p jameskills-desktop --features test-support --locked`
+- `cargo test -p rskills-desktop --features test-support --locked`
 
 ## Risk and rollback
 
@@ -155,7 +155,7 @@ Release-Reason: This change needs no release because governance is local only.
             "required section is empty: Summary",
         ),
         (
-            valid.replace("- `cargo test -p jameskills-desktop --features test-support --locked`", "TBD"),
+            valid.replace("- `cargo test -p rskills-desktop --features test-support --locked`", "TBD"),
             "placeholder: Verification",
         ),
         (
@@ -234,7 +234,7 @@ Release-Reason: This change needs no release because governance is local only.
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Validate the required structure of a JameSkills pull request description."
+        description="Validate the required structure of a RSkills pull request description."
     )
     parser.add_argument("--body-file", type=Path)
     parser.add_argument("--self-test", action="store_true")

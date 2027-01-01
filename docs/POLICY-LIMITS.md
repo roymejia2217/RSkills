@@ -2,7 +2,7 @@
 
 ## Branch protection y rulesets
 
-JameSkills no escribe configuración en GitHub. Para `github-branch-policy`,
+RSkills no escribe configuración en GitHub. Para `github-branch-policy`,
 `GET /repos/{owner}/{repo}/rules/branches/{branch}` sirve como fuente de reglas
 efectivas activas de repositorio y ámbitos padre; GitHub excluye reglasets en
 `evaluate` o `disabled`. Se consulta además classic branch protection para

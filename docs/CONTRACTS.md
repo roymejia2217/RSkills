@@ -65,7 +65,7 @@ AppError tiene implementación thiserror; Display estable y redactado; no deriva
 
 ## Facts de plataforma e inicialización
 
-Estos tipos viven en `jameskills-infra::platform`; no cambian el dominio ni
+Estos tipos viven en `rskills-infra::platform`; no cambian el dominio ni
 serializan paths de usuario a logs.
 
 ~~~rust
@@ -84,8 +84,8 @@ pub fn resolve_user_dirs() -> Result<UserDirectories, PlatformError>;
 ~~~
 
 `directories::BaseDirs` es la autoridad para XDG en Linux y Known Folders en
-Windows. Linux agrega `jameskills` a cada base; Windows usa RoamingAppData/
-`JameSkills` para config y LocalAppData/`JameSkills/{Data,Cache}` para separar
+Windows. Linux agrega `rskills` a cada base; Windows usa RoamingAppData/
+`RSkills` para config y LocalAppData/`RSkills/{Data,Cache}` para separar
 datos y caché, aunque ambas bases Known Folder sean iguales. Resolver no crea
 carpetas. Una observación ausente no demuestra ausencia global de hardware ni
 de sesión, y `Unknown` jamás se transforma en `Present` por defecto.
@@ -140,7 +140,7 @@ source/body UTF-8 sin reserializar, el header estándar name/description,
 compatibility y metadata string-map. `parse_manifest(&str)` y
 `parse_frontmatter(&[u8])` devuelven `Result<T, Vec<Diagnostic>>` con códigos
 propios y línea/columna cuando el parser provee span. `validate_skill_pair`
-verifica slug/name, description y metadata JameSkills opcional. Entradas
+verifica slug/name, description y metadata RSkills opcional. Entradas
 externas no se convierten directamente a estos tipos por Deserialize.
 El parser YAML usa `serde-saphyr` con budget estricto de profundidad, eventos,
 documentos y bytes escalares; alias/anchor limitados a cero, duplicate keys y
@@ -775,7 +775,7 @@ Test anterior es blueprint: helper revision_graph y tipos strings se adaptan a I
 
 ## CLI estable v1
 
-Binario jameskills-cli, nombre mostrado jameskills. JSON wrapper {schema_version:1, command, operation_id?, data?, error?}. Exit:0 éxito;1 requisito obligatorio incumplido;2 argumentos/formato;3 entorno/permiso/auth;4 IO/red/crypto;130 cancelado.
+Binario rskills-cli, nombre mostrado rskills. JSON wrapper {schema_version:1, command, operation_id?, data?, error?}. Exit:0 éxito;1 requisito obligatorio incumplido;2 argumentos/formato;3 entorno/permiso/auth;4 IO/red/crypto;130 cancelado.
 - doctor --json
 - validate --path <bundle> --json
 - check --repo <path> --skill <uuid> --profile <rust|node|generic> --json --strict

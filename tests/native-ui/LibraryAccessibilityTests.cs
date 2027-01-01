@@ -8,7 +8,7 @@ using FlaUI.UIA3;
 using FlaUI.Core.WindowsAPI;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace JameSkills.NativeUiTests;
+namespace RSkills.NativeUiTests;
 
 [TestClass]
 [DoNotParallelize]
@@ -20,7 +20,7 @@ public sealed class LibraryAccessibilityTests
         var repositoryRoot = FindRepositoryRoot();
         BuildNativeSmokeHost(repositoryRoot);
 
-        var smokeRoot = Path.Combine(Path.GetTempPath(), $"jameskills-uia-smoke-{Guid.NewGuid():N}");
+        var smokeRoot = Path.Combine(Path.GetTempPath(), $"rskills-uia-smoke-{Guid.NewGuid():N}");
         Assert.IsFalse(Directory.Exists(smokeRoot), "The test root must be unique and new.");
 
         FlaUI.Core.Application? application = null;
@@ -41,7 +41,7 @@ public sealed class LibraryAccessibilityTests
                 WorkingDirectory = repositoryRoot,
                 UseShellExecute = false,
             };
-            startInfo.Environment["JAMESKILLS_NATIVE_SMOKE_ROOT"] = smokeRoot;
+            startInfo.Environment["RSKILLS_NATIVE_SMOKE_ROOT"] = smokeRoot;
             application = FlaUI.Core.Application.Launch(startInfo);
 
             using var automation = new UIA3Automation();
@@ -253,7 +253,7 @@ public sealed class LibraryAccessibilityTests
         };
         startInfo.ArgumentList.Add("build");
         startInfo.ArgumentList.Add("-p");
-        startInfo.ArgumentList.Add("jameskills-desktop");
+        startInfo.ArgumentList.Add("rskills-desktop");
         startInfo.ArgumentList.Add("--example");
         startInfo.ArgumentList.Add("native_smoke");
         startInfo.ArgumentList.Add("--features");
@@ -278,7 +278,7 @@ public sealed class LibraryAccessibilityTests
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
         {
             if (File.Exists(Path.Combine(directory.FullName, "Cargo.lock"))
-                && Directory.Exists(Path.Combine(directory.FullName, "crates", "jameskills-desktop")))
+                && Directory.Exists(Path.Combine(directory.FullName, "crates", "rskills-desktop")))
             {
                 return directory.FullName;
             }

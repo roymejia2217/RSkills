@@ -1,7 +1,7 @@
 {
-  "name": "jameskills-governance",
+  "name": "rskills-governance",
   "private": true,
-  "description": "Repository governance tooling for JameSkills (commitlint + hooks only; the product is Rust)",
+  "description": "Repository governance tooling for RSkills (commitlint + hooks only; the product is Rust)",
   "scripts": {
     "prepare": "husky",
     "lint:commit": "commitlint --from HEAD~1 --to HEAD --verbose",

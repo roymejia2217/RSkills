@@ -9,14 +9,14 @@ cd "$repository_root"
 echo "==> cargo fmt --all -- --check"
 cargo fmt --all -- --check
 
-echo "==> cargo clippy --workspace --all-targets --features jameskills-desktop/test-support --locked -- -D warnings"
-cargo clippy --workspace --all-targets --features jameskills-desktop/test-support --locked -- -D warnings
+echo "==> cargo clippy --workspace --all-targets --features rskills-desktop/test-support --locked -- -D warnings"
+cargo clippy --workspace --all-targets --features rskills-desktop/test-support --locked -- -D warnings
 
-echo "==> cargo test -p jameskills-core -p jameskills-infra -p jameskills-cli --locked"
-cargo test -p jameskills-core -p jameskills-infra -p jameskills-cli --locked
+echo "==> cargo test -p rskills-core -p rskills-infra -p rskills-cli --locked"
+cargo test -p rskills-core -p rskills-infra -p rskills-cli --locked
 
-echo "==> cargo check -p jameskills-desktop --locked"
-cargo check -p jameskills-desktop --locked
+echo "==> cargo check -p rskills-desktop --locked"
+cargo check -p rskills-desktop --locked
 
 echo "==> git diff --check"
 git diff --check

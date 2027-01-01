@@ -30,7 +30,7 @@ La primera resolución con Rust1.92.0 falló en `gpui-pre-util 0.3.7` porque
 1.94. El código fuente oficial de Rust fija `slice::as_array` desde 1.93.0 y
 `cold_path` desde 1.95.0. Por ello `rust-toolchain.toml` y `rust-version`
 subieron conjuntamente a 1.95.0. Comando GREEN:
-`RUST_FONTCONFIG_DLOPEN=1 cargo +1.95.0 check -p jameskills-desktop --locked`;
+`RUST_FONTCONFIG_DLOPEN=1 cargo +1.95.0 check -p rskills-desktop --locked`;
 terminó correctamente. El override solo habilita el dlopen que el crate upstream
 `yeslogic-fontconfig-sys` documenta para compilar sin `fontconfig.pc`; la
 biblioteca runtime sí está instalada. Compilación normal requiere paquete de
@@ -45,7 +45,7 @@ desarrollo según `docs/OPERATIONS.md`.
 | GPU | `/dev/dri` no existe en el contenedor; renderer no comprobable |
 | Compilador nativo | GCC/G++ 14.2 instalados |
 | Dependencias detectadas | runtime `fontconfig`, `freetype`, Wayland y XKB presentes; faltan development libs `xcb`, `xkbcommon` y `xkbcommon-x11` para enlazar. `RUST_FONTCONFIG_DLOPEN=1` evita necesitar `fontconfig.pc` durante check |
-| Compilación | `cargo check -p jameskills-desktop --locked` pasó con `RUST_FONTCONFIG_DLOPEN=1`; `cargo build` llegó al linker y falló por `-lxcb`, `-lxkbcommon`, `-lxkbcommon-x11` ausentes |
+| Compilación | `cargo check -p rskills-desktop --locked` pasó con `RUST_FONTCONFIG_DLOPEN=1`; `cargo build` llegó al linker y falló por `-lxcb`, `-lxkbcommon`, `-lxkbcommon-x11` ausentes |
 | Ventana visible | no probada; no hay sesión gráfica ni `/dev/dri` |
 
 El contenedor sirve para crates de dominio y CLI. No demuestra que la aplicación
@@ -65,7 +65,7 @@ el sistema detectado y nunca ejecuta `sudo`.
 | Windows SDK | 10.0.26100.0 instalado; headers detectados |
 | Display/GPU | `unknown`; requieren smoke nativo con renderer apto |
 | Prerrequisitos publicados | Windows 10+, Visual Studio 2022 Build Tools con Desktop C++, Windows SDK, CMake en PATH y toolchain Rust MSVC |
-| Compilación | `cargo build -p jameskills-desktop --target x86_64-pc-windows-msvc --locked` pasó en el host |
+| Compilación | `cargo build -p rskills-desktop --target x86_64-pc-windows-msvc --locked` pasó en el host |
 | Ventana/renderer | smoke de ventana no ejecutado; display y GPU siguen `unknown` |
 
 Instalación ejecutada con autorización del usuario: instalador oficial de VS2022
@@ -123,14 +123,14 @@ Rust/toolchain/target MSVC, CMake, VS C++ y SDK `pass`; display/GPU `unknown`.
 
 ## Ventana T005 en Windows (wiring PlatformProbe) — 2026-10-03
 
-Incremento T005 (5 archivos): `crates/jameskills-desktop/src/main.rs`,
+Incremento T005 (5 archivos): `crates/rskills-desktop/src/main.rs`,
 `src/theme.rs`, `src/views/platform_probe.rs`, `src/composition.rs` y esta
 sección. `main` llama a `composition::bootstrap_desktop`, que usa
 `application().with_assets(Assets)`, `init` y `open_window` con
 `render_platform_probe`. El `mod` de la vista usa `#[path]` temporal hasta
 que T008.a cree `src/views/mod.rs`.
 
-**RED:** `cargo test -p jameskills-desktop --features test-support --locked`
+**RED:** `cargo test -p rskills-desktop --features test-support --locked`
 dio `0 passed` porque la sonda existía como borrador sin `mod` que la
 compilara: la prueba de foco/click/icono no podía mostrar ningún fallo.
 
@@ -150,11 +150,11 @@ source. Ventana 1280x800 centrada con mínimo 1000x680 (SPEC-desktop-app).
 
 | Comando | Resultado |
 |---|---|
-| `cargo test -p jameskills-desktop --features test-support --locked` | 1/1 `platform_probe_renders_the_search_control` (input visible, click cambia `interaction_checked`) |
-| `cargo fmt -p jameskills-desktop -- --check` | limpio |
-| `cargo clippy -p jameskills-desktop --all-targets --features test-support --locked -- -D warnings` | limpio |
-| `cargo build -p jameskills-desktop --locked` | código 0 |
-| `target/debug/jameskills-desktop.exe` en proceso aparte | vivo 12s sin panic; detenido por el harness (el cierre visual limpio queda para el smoke con captura) |
+| `cargo test -p rskills-desktop --features test-support --locked` | 1/1 `platform_probe_renders_the_search_control` (input visible, click cambia `interaction_checked`) |
+| `cargo fmt -p rskills-desktop -- --check` | limpio |
+| `cargo clippy -p rskills-desktop --all-targets --features test-support --locked -- -D warnings` | limpio |
+| `cargo build -p rskills-desktop --locked` | código 0 |
+| `target/debug/rskills-desktop.exe` en proceso aparte | vivo 12s sin panic; detenido por el harness (el cierre visual limpio queda para el smoke con captura) |
 
 **No se declara T005 completa:** la aceptación exige build/smoke en Linux
 y Windows por separado; Linux sigue bloqueado (sin sesión gráfica ni
@@ -168,11 +168,11 @@ emitió JSON apt con 14 paquetes sin ejecutar comandos privilegiados. PowerShell
 7.6.6 oficial (SHA-256 validado contra `hashes.sha256`) parseó
 `setup-windows.ps1`; `-PrintInstallPlan` emitió JSON y `-Check` en Linux devolvió
 `unsupported`. En Windows, PowerShell 5.1.19041.7725 ejecutó el check con todos
-los prerrequisitos `pass`. `cargo test -p jameskills-infra --locked` pasó 10/10;
-la suite `cargo test -p jameskills-core -p jameskills-infra -p jameskills-cli
+los prerrequisitos `pass`. `cargo test -p rskills-infra --locked` pasó 10/10;
+la suite `cargo test -p rskills-core -p rskills-infra -p rskills-cli
 --locked` pasó 53/53. Una regresión encontró que LocalAppData es a la vez base de
-datos y de caché en Windows; se separaron como `JameSkills/Data` y
-`JameSkills/Cache`, conservando la validación contra solapamiento. El build
+datos y de caché en Windows; se separaron como `RSkills/Data` y
+`RSkills/Cache`, conservando la validación contra solapamiento. El build
 Windows de desktop terminó correctamente tras compilar dependencias GPUI desde
 cero (9m13s). No se afirma smoke de ventana ni renderer; display/GPU siguen
 `unknown`.

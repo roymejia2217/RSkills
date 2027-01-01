@@ -1,6 +1,6 @@
-# Capability Map: JameSkills
+# Capability Map: RSkills
 
-JameSkills is a cross-platform desktop application for authoring, validating,
+RSkills is a cross-platform desktop application for authoring, validating,
 versioning, syncing, and installing structured skill suites for coding agents.
 Each skill combines portable instructions with explicit standards and
 machine-checkable policies; the application should report and enforce those
@@ -46,7 +46,7 @@ Build order: `skill-format` → (`policy-engine`, `agent-adapters`) →
 - Agent instruction formats and installation paths can change independently;
   adapters need versioned capability checks and must fail visibly when unsure.
 - GitHub branch protection and PR policy generally require repository-host
-  permissions and cannot be guaranteed by a local skill alone. JameSkills can
+  permissions and cannot be guaranteed by a local skill alone. RSkills can
   validate settings and guide setup, while remote enforcement depends on the
   host and the user's authorization.
 - Cloud backup security depends on OAuth token storage, encryption boundaries,

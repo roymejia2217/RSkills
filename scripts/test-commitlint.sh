@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Contrato de commitlint portado de JamePrompt (producción): casos válidos e
+# Contrato de commitlint portado de RPrompt (producción): casos válidos e
 # inválidos contra las versiones fijadas en package.json. Ejemplos adaptados
-# al dominio JameSkills; las reglas son las oficiales de config-conventional.
+# al dominio RSkills; las reglas son las oficiales de config-conventional.
 set -euo pipefail
 
 commitlint() {

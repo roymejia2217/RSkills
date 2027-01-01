@@ -1,4 +1,4 @@
-name: JameSkills Rust CI
+name: RSkills Rust CI
 
 on:
   push:
@@ -26,6 +26,6 @@ jobs:
       - name: Check formatting
         run: cargo fmt --all -- --check
       - name: Run Clippy
-        run: cargo clippy --workspace --all-targets --features jameskills-desktop/test-support --locked -- -D warnings
+        run: cargo clippy --workspace --all-targets --features rskills-desktop/test-support --locked -- -D warnings
       - name: Run tests
-        run: cargo test --workspace --locked --features jameskills-desktop/test-support
+        run: cargo test --workspace --locked --features rskills-desktop/test-support

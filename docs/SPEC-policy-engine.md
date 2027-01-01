@@ -1,6 +1,6 @@
 # Spec: policy-engine y guía de requisitos
 
-El motor verifica y explica requisitos; ejecuta drivers de herramientas estándar registrados en JameSkills. Una suite declara el resultado exigido y los puntos donde se aplica, no shell arbitrario para "repararlo todo".
+El motor verifica y explica requisitos; ejecuta drivers de herramientas estándar registrados en RSkills. Una suite declara el resultado exigido y los puntos donde se aplica, no shell arbitrario para "repararlo todo".
 
 ## Policy schema1
 

@@ -1,0 +1,18 @@
+[package]
+name = "rskills-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[features]
+test-support = ["gpui-kit/test-support"]
+
+[dependencies]
+gpui-kit = { version = "=0.7.0", default-features = true }
+rskills-core = { path = "../rskills-core" }
+rskills-infra = { path = "../rskills-infra" }
+rfd = { version = "=0.17.2", default-features = true }
+tokio = { version = "=1.53.1", default-features = false, features = ["rt"] }
+
+[lints]
+workspace = true

@@ -59,16 +59,16 @@ Después bootstrap/lock:
 ~~~
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
-cargo test -p jameskills-core --locked
-cargo test -p jameskills-infra --locked
-cargo test -p jameskills-cli --locked
-cargo test -p jameskills-desktop --features test-support --locked
-cargo test --workspace --features jameskills-desktop/test-support --locked
-dotnet restore tests/native-ui/JameSkills.NativeUiTests.csproj --locked-mode
-dotnet test tests/native-ui/JameSkills.NativeUiTests.csproj --no-restore
-cargo build -p jameskills-cli --release --locked
-cargo build -p jameskills-desktop --release --locked
-cargo llvm-cov -p jameskills-core --locked --html
+cargo test -p rskills-core --locked
+cargo test -p rskills-infra --locked
+cargo test -p rskills-cli --locked
+cargo test -p rskills-desktop --features test-support --locked
+cargo test --workspace --features rskills-desktop/test-support --locked
+dotnet restore tests/native-ui/RSkills.NativeUiTests.csproj --locked-mode
+dotnet test tests/native-ui/RSkills.NativeUiTests.csproj --no-restore
+cargo build -p rskills-cli --release --locked
+cargo build -p rskills-desktop --release --locked
+cargo llvm-cov -p rskills-core --locked --html
 cargo deny --locked check
 cargo audit --file Cargo.lock
 ~~~

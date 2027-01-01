@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Puerta local pre-push (patrón de producción JamePrompt): contrato de
+# Puerta local pre-push (patrón de producción RPrompt): contrato de
 # commitlint más espejo de CI. Solo orquesta herramientas oficiales;
 # no valida nada por sí mismo.
 set -euo pipefail

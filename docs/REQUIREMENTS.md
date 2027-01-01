@@ -1,4 +1,4 @@
-# Requisitos de producto y alcance v1 — JameSkills
+# Requisitos de producto y alcance v1 — RSkills
 
 Estado: dossier de implementación solicitado por el usuario. Autoriza redactar todas las especificaciones y el plan; la aplicación aún no existe. CAPABILITY-MAP.md es el índice de módulos. tasks/todo.md contiene trabajo pendiente, no progreso implementado.
 
@@ -12,7 +12,7 @@ Una persona mantiene suites de conocimiento y controles reutilizables, las insta
 |---|---|---|
 | R01 | App nativa | Ventana GPUI Kit empaquetada Windows x86_64 y Linux x86_64, sin webview para el producto |
 | R02 | Biblioteca offline | Crear, editar, validar, versionar, importar/exportar, buscar y eliminar/restaurar skills sin red |
-| R03 | Suite portable | SKILL.md + manifest JameSkills + políticas + guía + assets; export sin rutas absolutas/tokens |
+| R03 | Suite portable | SKILL.md + manifest RSkills + políticas + guía + assets; export sin rutas absolutas/tokens |
 | R04 | Cinco perfiles | Codex, OpenCode, Pi, Antigravity CLI y Grok Build detectados por contrato; cada capability soportada tiene fixture real y aceptación local |
 | R05 | Instalación segura | Plan previo, colisiones visibles, staging, receipt, recovery tras fallo; remover solo contenido gestionado no modificado |
 | R06 | Políticas | Commit/README/PR-main/CI/releases/secret scanning/gitignore con evidence, severity y autoridad explícitas |

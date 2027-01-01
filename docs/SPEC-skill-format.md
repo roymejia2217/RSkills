@@ -7,7 +7,7 @@ Proveedor del contrato Bundle, PortablePath, hashes y schema1. Consumers policy,
 ~~~
 repository-foundation/
   SKILL.md
-  jameskills.toml
+  rskills.toml
   policies/repository.toml
   guidance/repository.toml
   references/{standards,environment}.md
@@ -15,7 +15,7 @@ repository-foundation/
   assets/optional-brand.svg
 ~~~
 
-SKILL.md es la superficie estándar portable. jameskills.toml enriquece validación/checks y no debe exigir un agente específico. Todo resource se referencia relativo a raíz. scripts/ importados son material inerte; la UI advierte que el agente podría ejecutarlos después de instalar y requiere review de trust; v1 suites oficiales no los necesitan.
+SKILL.md es la superficie estándar portable. rskills.toml enriquece validación/checks y no debe exigir un agente específico. Todo resource se referencia relativo a raíz. scripts/ importados son material inerte; la UI advierte que el agente podría ejecutarlos después de instalar y requiere review de trust; v1 suites oficiales no los necesitan.
 
 Manifest TOML:
 ~~~
@@ -32,7 +32,7 @@ guidance_files = ["guidance/repository.toml"]
 tags = ["git", "ci", "security"]
 ~~~
 
-Semver version parse estricto; UUID estable al editar/cambiar display, nuevo al clonar suite distinta. Manifest description coincide frontmatter? Debe tener mismo significado; v1 exigir igualdad exacta al publicar para evitar dos routing descriptions. slug = frontmatter.name = directorio export; internamente storage no depende de ese directorio. Version no sustituye RevisionId. metadata propia frontmatter jameskills-id/jameskills-version opcionales y verificadas si existen.
+Semver version parse estricto; UUID estable al editar/cambiar display, nuevo al clonar suite distinta. Manifest description coincide frontmatter? Debe tener mismo significado; v1 exigir igualdad exacta al publicar para evitar dos routing descriptions. slug = frontmatter.name = directorio export; internamente storage no depende de ese directorio. Version no sustituye RevisionId. metadata propia frontmatter rskills-id/rskills-version opcionales y verificadas si existen.
 
 ## Validación
 
@@ -54,10 +54,10 @@ Semver version parse estricto; UUID estable al editar/cambiar display, nuevo al 
 hash_bundle independiente orden ZIP, timestamp, compression y path OS. Entradas ordenadas por bytes UTF8 de PortablePath; incluir TODOS los archivos fuente, sin derived receipts.
 
 Bytes digest:
-1. ASCII "JAMESKILLS-BUNDLE-V1\0".
+1. ASCII "RSKILLS-BUNDLE-V1\0".
 2. Para cada path: u32be path.len + path bytes; u64be file.len + raw bytes.
 3. SHA256 hex lower. No convertir CRLF a LF automáticamente; cambio bytes = revisión distinta. Export conserva contenido.
-4. Revision hash sobre "JAMESKILLS-REVISION-V1\0", UUID16, kind byte, bundlehash32 (cero en tombstone), version UTF8 length-prefixed, parents hashes32 ordenados, count u32; tombstone incluye observed_heads ordenados count+hashes. Version tombstone usa versión última content o "0.0.0" si no existe. created_at NO entra hash.
+4. Revision hash sobre "RSKILLS-REVISION-V1\0", UUID16, kind byte, bundlehash32 (cero en tombstone), version UTF8 length-prefixed, parents hashes32 ordenados, count u32; tombstone incluye observed_heads ordenados count+hashes. Version tombstone usa versión última content o "0.0.0" si no existe. created_at NO entra hash.
 5. Content revision parents [] para primera; todo parent mismo skill; parent unknown permitido solo cuarentena hasta validar ancestralidad del snapshot.
 
 ## Import sin manifest
